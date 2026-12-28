@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAZY Resume Builder — free, private, print-ready</title>
+<meta name="description" content="Build a clean one-page resume in your browser. Live preview, completeness meter, print to PDF. Nothing is uploaded.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">r</span> RAZY Resume Builder</div>
+  <div class="actions">
+    <button id="sampleBtn" type="button">Load sample</button>
+    <button id="clearBtn" type="button">Clear</button>
+    <button id="printBtn" type="button" class="primary">Print / Save PDF</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel form-panel" aria-label="Resume details">
+    <div class="meter-wrap">
+      <div class="meter-head"><span>Resume completeness</span><strong id="meterText">0%</strong></div>
+      <div class="meter"><div id="meterFill"></div></div>
+      <p id="meterHint" class="hint"></p>
+    </div>
+
+    <h2>About you</h2>
+    <label>Full name <input id="name" type="text" placeholder="Your name" autocomplete="name"></label>
+    <label>Job title / role <input id="role" type="text" placeholder="e.g. Full Stack Developer"></label>
+    <div class="row">
+      <label>Email <input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+      <label>Phone <input id="phone" type="tel" placeholder="+91 …" autocomplete="tel"></label>
+    </div>
+    <div class="row">
+      <label>Location <input id="location" type="text" placeholder="City, Country"></label>
+      <label>Website <input id="website" type="text" placeholder="your-site.com"></label>
+    </div>
+    <label>Summary
+      <textarea id="summary" rows="4" placeholder="2–3 lines about your work, strengths and what you are looking for."></textarea>
+    </label>
+    <label>Skills (comma separated)
+      <textarea id="skills" rows="2" placeholder="JavaScript, React, UI Design"></textarea>
+    </label>
+
+    <div class="section-head"><h2>Experience</h2><button id="addExp" type="button">+ Add</button></div>
+    <div id="experienceList"></div>
+
+    <div class="section-head"><h2>Education</h2><button id="addEdu" type="button">+ Add</button></div>
+    <div id="educationList"></div>
+
+    <p id="error" class="error" role="alert"></p>
+    <p class="hint">Your details stay in this browser (local storage) — nothing is uploaded.</p>
+  </section>
+
+  <section class="panel preview-panel" aria-label="Resume preview">
+    <article id="resume" class="resume">
+      <div class="resume-head">
+        <div id="avatar" class="avatar">R</div>
+        <div>
+          <h1 id="pName">Your Name</h1>
+          <p id="pRole" class="role">Your role</p>
+          <p id="pContact" class="contact"></p>
+        </div>
+      </div>
+      <div id="pSummaryWrap"><h3>Summary</h3><p id="pSummary"></p></div>
+      <div id="pSkillsWrap"><h3>Skills</h3><div id="pSkills" class="chips"></div></div>
+      <div id="pExpWrap"><h3>Experience</h3><div id="pExperience"></div></div>
+      <div id="pEduWrap"><h3>Education</h3><div id="pEducation"></div></div>
+    </article>
+  </section>
+</main>
+
+<footer>Built by Rishi Singh · RAZY — websites, apps &amp; UI/UX · <a href="https://www.razy.dpdns.org">www.razy.dpdns.org</a></footer>
+
+<script src="src/logic.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
